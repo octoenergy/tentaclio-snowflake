@@ -35,7 +35,8 @@ commands:
             - source-{{ .Branch }}-{{ .Revision }}
             - source-{{ .Branch }}-
             - source-
-      - checkout
+      - checkout:
+          method: full
       - save_cache:
           key: source-{{ .Branch }}-{{ .Revision }}
           paths:
@@ -79,7 +80,8 @@ jobs:
   release:
     executor: standard
     steps:
-      - checkout
+      - checkout:
+          method: full
       - restore_cache:
           keys:
             - pip-cache-{{ .Environment.CACHE_VERSION }}-{{ .Branch }}-{{ checksum "Pipfile.lock" }}
