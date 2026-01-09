@@ -1,0 +1,14 @@
+tentaclio>=1.0.0
+snowflake-sqlalchemy
+
+[dev]
+pytest
+pytest-cov
+pytest-mock
+black
+flake8
+Flake8-pyproject
+isort>=5.11.2
+mypy
+twine
+moto~=4.0.12
